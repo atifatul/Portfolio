@@ -22,7 +22,7 @@ const Hero = () => {
       <div className="blob -left-48 -top-48 bg-accent/20" aria-hidden />
       <div className="blob -right-48 top-48 bg-accent-2/15 [animation-delay:-9s]" aria-hidden />
 
-      <div className="relative mx-auto grid min-h-[100svh] max-w-6xl items-center gap-16 px-5 pb-24 pt-32 lg:grid-cols-[1.05fr_1fr] lg:gap-12 lg:pt-28">
+      <div className="relative mx-auto flex min-h-[100svh] max-w-6xl flex-col justify-center px-5 pb-24 pt-28">
         <div>
           <motion.a
             href="#contact"
@@ -36,11 +36,11 @@ const Hero = () => {
             {profile.status}
           </motion.a>
 
-          <h1 className="mt-7 font-display text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
+          <h1 className="mt-6 font-display text-[19vw] font-bold uppercase leading-[0.88] tracking-tighter sm:whitespace-nowrap sm:text-[min(11.4vw,8.6rem)]">
             {words.map((w, i) => (
               <motion.span
                 key={w}
-                className="mr-[0.22em] inline-block"
+                className={`mr-[0.2em] inline-block last:mr-0 ${i === words.length - 1 ? "text-shine" : ""}`}
                 initial={{ opacity: 0, y: 40, filter: "blur(10px)" }}
                 animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 transition={{ duration: 0.75, delay: 0.12 + i * 0.12, ease }}
@@ -49,8 +49,11 @@ const Hero = () => {
               </motion.span>
             ))}
           </h1>
+        </div>
 
-          <motion.p {...fadeUp(0.5)} className="mt-4 font-display text-2xl font-semibold sm:text-3xl">
+        <div className="mt-10 grid items-center gap-14 lg:mt-12 lg:grid-cols-[1.05fr_1fr] lg:gap-12">
+        <div>
+          <motion.p {...fadeUp(0.5)} className="font-display text-2xl font-semibold sm:text-3xl">
             <span className="text-shine">Software Developer &amp; AI Trainer</span>
           </motion.p>
 
@@ -104,6 +107,7 @@ const Hero = () => {
         </div>
 
         <CodeCard />
+        </div>
       </div>
 
       <a
