@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { FiCheck, FiRotateCcw, FiX } from "react-icons/fi";
-import { gradeDemo } from "../data";
+import { FiArrowRight, FiCheck, FiRotateCcw, FiX } from "react-icons/fi";
+import { gradeDemos } from "../data";
 import { ease } from "./ease";
 
 const GradeDemo = () => {
-  const { task, code, message, rubric } = gradeDemo;
+  const [index, setIndex] = useState(0);
+  const { label, task, code, message, rubric } = gradeDemos[index];
   const [picks, setPicks] = useState({});
   const [shown, setShown] = useState(false);
 
@@ -21,9 +22,30 @@ const GradeDemo = () => {
     setPicks({});
     setShown(false);
   }
+  function go(i) {
+    setIndex(i);
+    reset();
+  }
 
   return (
     <div>
+      <div className="mb-5 flex gap-2" role="tablist" aria-label="Examples">
+        {gradeDemos.map((d, i) => (
+          <button
+            key={d.name}
+            type="button"
+            role="tab"
+            aria-selected={i === index}
+            onClick={() => go(i)}
+            className={`rounded-lg border px-3 py-1.5 font-mono text-xs transition ${
+              i === index ? "border-accent/60 bg-accent/10 text-accent" : "border-line text-muted hover:text-fg"
+            }`}
+          >
+            {d.name}
+          </button>
+        ))}
+      </div>
+
       <p className="text-[15px] leading-relaxed text-slate-300">
         <span className="font-mono text-xs uppercase tracking-wider text-accent">Task given to the model</span>
         <br />
@@ -32,7 +54,7 @@ const GradeDemo = () => {
 
       <div className="mt-4 overflow-hidden rounded-2xl border border-line bg-bg/70">
         <div className="flex items-center gap-2 border-b border-line px-4 py-2 font-mono text-xs text-muted">
-          <span className="h-2 w-2 rounded-full bg-accent-2" aria-hidden /> model answer
+          <span className="h-2 w-2 rounded-full bg-accent-2" aria-hidden /> {label}
         </div>
         <pre className="overflow-x-auto px-4 py-3 font-mono text-[13px] leading-relaxed text-slate-300">
           <code>{code}</code>
@@ -45,7 +67,7 @@ const GradeDemo = () => {
         {rubric.map((r, i) => {
           const right = shown && picks[i] === r.pass;
           return (
-            <li key={r.text} className="rounded-xl border border-line bg-white/[0.02] p-3">
+            <li key={`${index}-${i}`} className="rounded-xl border border-line bg-white/[0.02] p-3">
               <div className="flex items-center gap-3">
                 <span className="flex-1 text-sm leading-snug text-slate-200">
                   {r.text} <span className="font-mono text-xs text-muted">+{r.weight}</span>
@@ -126,6 +148,13 @@ const GradeDemo = () => {
               className="inline-flex items-center gap-2 rounded-xl border border-line px-4 py-2 text-sm text-muted transition hover:border-accent/50 hover:text-fg"
             >
               <FiRotateCcw aria-hidden /> Try again
+            </button>
+            <button
+              type="button"
+              onClick={() => go((index + 1) % gradeDemos.length)}
+              className="inline-flex items-center gap-2 rounded-xl border border-accent/40 px-4 py-2 text-sm text-accent transition hover:bg-accent/10"
+            >
+              Next example <FiArrowRight aria-hidden />
             </button>
           </>
         )}

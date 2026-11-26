@@ -10,6 +10,15 @@ const WORD = ["A", "T", "I", "F"];
 const HEIGHTS = [GROUND - 20, GROUND - 78, GROUND - 132]; // zameen par, ek jump, do jump
 const C = { accent: "#34d399", accent2: "#22d3ee", danger: "#f87171", fg: "#e6edf6", muted: "#64748b", line: "rgba(148,163,184,0.18)" };
 
+const BEST_KEY = "spell-atif-best";
+function readBest() {
+  try {
+    return Number(localStorage.getItem(BEST_KEY)) || 0;
+  } catch {
+    return 0;
+  }
+}
+
 function newGame() {
   return { y: GROUND, vy: 0, jumps: 0, letters: [], spawnIn: 50, speed: 3.4, next: 0, hearts: 3, words: 0, flash: 0, glow: 0, t: 0 };
 }
@@ -20,12 +29,27 @@ const RunnerGame = () => {
   const statusRef = useRef("idle"); // idle | playing | over
   const [status, setStatus] = useState("idle");
   const [hud, setHud] = useState({ next: 0, hearts: 3, words: 0 });
+  const [best, setBest] = useState(readBest);
+  const [newBest, setNewBest] = useState(false);
+
+  // sabse achha score browser mein save rehta hai
+  useEffect(() => {
+    if (hud.words <= best) return;
+    setBest(hud.words);
+    setNewBest(true);
+    try {
+      localStorage.setItem(BEST_KEY, String(hud.words));
+    } catch {
+      // private mode mein save na ho to bhi game chalta rahe
+    }
+  }, [hud.words, best]);
 
   function start() {
     game.current = newGame();
     statusRef.current = "playing";
     setStatus("playing");
     setHud({ next: 0, hearts: 3, words: 0 });
+    setNewBest(false);
     canvasRef.current?.focus({ preventScroll: true });
   }
 
@@ -210,6 +234,9 @@ const RunnerGame = () => {
           <span>
             words <span className="text-fg">{hud.words}</span>
           </span>
+          <span>
+            best <span className={newBest ? "text-accent" : "text-fg"}>{best}</span>
+          </span>
           <span className="flex items-center gap-1" aria-label={`${hud.hearts} lives left`}>
             {[0, 1, 2].map((i) => (
               <FiHeart key={i} className={i < hud.hearts ? "fill-danger text-danger" : "text-line"} aria-hidden />
@@ -237,6 +264,7 @@ const RunnerGame = () => {
             {status === "over" && (
               <span className="font-display text-xl font-semibold">
                 You spelled ATIF {hud.words} {hud.words === 1 ? "time" : "times"}
+                {newBest && <span className="text-accent"> · new best</span>}
               </span>
             )}
             <span className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-2.5 font-medium text-bg shadow-[0_10px_40px_-10px_rgb(52_211_153/0.7)]">
