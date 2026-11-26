@@ -201,7 +201,7 @@ const CodeCard = () => {
         animate={{ y: [0, 6, 0] }}
         transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
       >
-        <FiCpu className="text-accent-2" aria-hidden /> 500+ hours of AI training
+        <FiCpu className="text-accent-2" aria-hidden /> 850+ hours of AI training
       </motion.div>
       </motion.div>
     </motion.div>
