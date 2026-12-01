@@ -23,7 +23,7 @@ function newGame() {
   return { y: GROUND, vy: 0, jumps: 0, letters: [], spawnIn: 50, speed: 3.4, next: 0, hearts: 3, words: 0, flash: 0, glow: 0, t: 0 };
 }
 
-const RunnerGame = () => {
+const RunnerGame = ({ compact }) => {
   const canvasRef = useRef(null);
   const game = useRef(newGame());
   const statusRef = useRef("idle"); // idle | playing | over
@@ -275,9 +275,11 @@ const RunnerGame = () => {
         )}
       </div>
 
-      <p className="mt-4 text-sm leading-relaxed text-muted">
-        <span className="font-mono text-slate-300">Space</span>, click or tap to jump. Tap again in the air for a second
-        jump. Grab the letters in order and stay away from the wrong ones.
+      <p className={`text-sm leading-relaxed text-muted ${compact ? "mt-3" : "mt-4"}`}>
+        <span className="font-mono text-slate-300">Space</span>
+        {compact
+          ? " or click to jump. Grab A, T, I, F in order."
+          : ", click or tap to jump. Tap again in the air for a second jump. Grab the letters in order and stay away from the wrong ones."}
       </p>
     </div>
   );

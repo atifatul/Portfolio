@@ -1,8 +1,6 @@
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence, useMotionValue, useSpring } from "motion/react";
-import { FiRotateCcw, FiAward, FiCpu } from "react-icons/fi";
-import { SpotCard } from "./ui";
-import { ease } from "./ease";
+import { motion, AnimatePresence } from "motion/react";
+import { FiRotateCcw } from "react-icons/fi";
 
 // atif.js tab: har line [rang, text] ke pieces mein hai
 const color = {
@@ -104,27 +102,7 @@ function ReviewView({ onReplay }) {
 
 const tabs = ["atif.js", "review.md"];
 
-// card mouse ke hisaab se halka sa 3D mein ghoomta hai
-function useTilt() {
-  const rx = useMotionValue(0);
-  const ry = useMotionValue(0);
-  const rotateX = useSpring(rx, { stiffness: 150, damping: 16 });
-  const rotateY = useSpring(ry, { stiffness: 150, damping: 16 });
-  function onPointerMove(e) {
-    if (e.pointerType !== "mouse") return;
-    const r = e.currentTarget.getBoundingClientRect();
-    ry.set(((e.clientX - r.left) / r.width - 0.5) * 12);
-    rx.set(-((e.clientY - r.top) / r.height - 0.5) * 12);
-  }
-  function onPointerLeave() {
-    rx.set(0);
-    ry.set(0);
-  }
-  return { style: { rotateX, rotateY, transformPerspective: 1100 }, onPointerMove, onPointerLeave };
-}
-
 const CodeCard = () => {
-  const tilt = useTilt();
   const [tab, setTab] = useState(0);
   const [picked, setPicked] = useState(false);
   const [run, setRun] = useState(0);
@@ -137,74 +115,41 @@ const CodeCard = () => {
   }, [picked]);
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 40, rotateX: 10 }}
-      animate={{ opacity: 1, y: 0, rotateX: 0 }}
-      transition={{ duration: 0.9, delay: 0.35, ease }}
-      className="relative mx-auto w-full max-w-[520px] [perspective:1200px]"
-    >
-      <div className="absolute -inset-6 -z-10 rounded-[2rem] bg-linear-to-br from-accent/25 via-transparent to-accent-2/20 blur-2xl" aria-hidden />
-      <motion.div {...tilt} className="relative">
+    <div>
+      <div className="flex border-b border-line px-2" role="tablist">
+        {tabs.map((name, i) => (
+          <button
+            key={name}
+            type="button"
+            role="tab"
+            aria-selected={tab === i}
+            onClick={() => {
+              setPicked(true);
+              setTab(i);
+              if (i === 1) setRun((r) => r + 1);
+            }}
+            className={`relative px-3 py-2.5 font-mono text-xs transition-colors ${tab === i ? "text-fg" : "text-muted hover:text-fg"}`}
+          >
+            {name}
+            {tab === i && <motion.span layoutId="tab-line" className="absolute inset-x-2 bottom-0 h-0.5 rounded bg-accent" />}
+          </button>
+        ))}
+      </div>
 
-      <SpotCard className="overflow-hidden rounded-2xl border border-line bg-surface/85 shadow-2xl shadow-black/50 backdrop-blur-xl">
-        <div className="flex items-center gap-4 border-b border-line bg-white/[0.02] px-4">
-          <div className="flex gap-1.5 py-3.5" aria-hidden>
-            <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
-            <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
-            <span className="h-3 w-3 rounded-full bg-[#28c840]" />
-          </div>
-          <div className="flex self-stretch" role="tablist">
-            {tabs.map((name, i) => (
-              <button
-                key={name}
-                type="button"
-                role="tab"
-                aria-selected={tab === i}
-                onClick={() => {
-                  setPicked(true);
-                  setTab(i);
-                  if (i === 1) setRun((r) => r + 1);
-                }}
-                className={`relative px-3 font-mono text-xs transition-colors ${tab === i ? "text-fg" : "text-muted hover:text-fg"}`}
-              >
-                {name}
-                {tab === i && <motion.span layoutId="tab-line" className="absolute inset-x-2 bottom-0 h-0.5 rounded bg-accent" />}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="h-[290px] p-5 sm:h-[300px] sm:p-6">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={tab === 0 ? "js" : `review-${run}`}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
-            >
-              {tab === 0 ? <JsView /> : <ReviewView onReplay={() => setRun((r) => r + 1)} />}
-            </motion.div>
-          </AnimatePresence>
-        </div>
-      </SpotCard>
-
-      <motion.div
-        className="absolute -right-3 -top-5 flex items-center gap-2 rounded-xl border border-line bg-surface-2/95 px-3 py-2 text-xs font-medium shadow-xl backdrop-blur sm:-right-6"
-        animate={{ y: [0, -6, 0] }}
-        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-      >
-        <FiAward className="text-accent" aria-hidden /> Promoted to reviewer
-      </motion.div>
-      <motion.div
-        className="absolute -bottom-5 -left-3 flex items-center gap-2 rounded-xl border border-line bg-surface-2/95 px-3 py-2 text-xs font-medium shadow-xl backdrop-blur sm:-left-6"
-        animate={{ y: [0, 6, 0] }}
-        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-      >
-        <FiCpu className="text-accent-2" aria-hidden /> 850+ hours of AI training
-      </motion.div>
-      </motion.div>
-    </motion.div>
+      <div className="h-[262px] p-5">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={tab === 0 ? "js" : `review-${run}`}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+          >
+            {tab === 0 ? <JsView /> : <ReviewView onReplay={() => setRun((r) => r + 1)} />}
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </div>
   );
 };
 

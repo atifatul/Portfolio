@@ -4,7 +4,6 @@ import Lenis from "lenis";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import KineticBand from "./components/KineticBand";
-import Play from "./components/Play";
 import About from "./components/About";
 import WhatIDo from "./components/WhatIDo";
 import Experience from "./components/Experience";
@@ -64,7 +63,6 @@ const App = () => {
       <main>
         <Hero />
         <KineticBand />
-        <Play />
         <About />
         <WhatIDo />
         <Experience />

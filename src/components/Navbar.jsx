@@ -4,7 +4,6 @@ import { FiMenu, FiX, FiDownload } from "react-icons/fi";
 import { profile } from "../data";
 
 const items = [
-  { id: "play", label: "Play" },
   { id: "about", label: "About" },
   { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
