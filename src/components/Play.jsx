@@ -7,7 +7,7 @@ const Card = ({ icon, label, title, note, children }) => {
   const Icon = icon;
   return (
   <SpotCard className="h-full rounded-3xl border border-line bg-surface/70 p-6 sm:p-8">
-    <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-accent">
+    <p className="flex items-center gap-2 font-mono text-xs text-accent">
       <Icon aria-hidden /> {label}
     </p>
     <h3 className="mt-3 font-display text-2xl font-semibold">{title}</h3>
@@ -20,8 +20,6 @@ const Card = ({ icon, label, title, note, children }) => {
 const Play = () => (
   <Section id="play">
     <SectionHeading
-      index="00"
-      kicker="try it"
       title="Don't just read. Try it."
       sub="One game I made, and one minute of what grading an AI model's answer looks like."
     />
@@ -30,7 +28,7 @@ const Play = () => (
       <Reveal>
         <Card
           icon={FiPlay}
-          label="the developer side"
+          label="The developer side"
           title="Spell ATIF"
           note="A small canvas version of my runner game. The original is built with Phaser inside React, and its code is in the Projects section."
         >
@@ -40,7 +38,7 @@ const Play = () => (
       <Reveal delay={0.1}>
         <Card
           icon={FiCpu}
-          label="the AI trainer side"
+          label="The AI trainer side"
           title="Grade the model"
           note="A made-up example of the kind of check I do. Read the answer, mark each rubric line, then see how I'd grade it."
         >

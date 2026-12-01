@@ -36,7 +36,7 @@ const Hero = () => {
             {profile.status}
           </motion.a>
 
-          <h1 className="mt-6 font-display text-[19vw] font-bold uppercase leading-[0.88] tracking-tighter sm:whitespace-nowrap sm:text-[min(11.4vw,8.6rem)]">
+          <h1 className="mt-6 font-display text-[33vw] font-extrabold uppercase leading-[0.84] tracking-tight [font-stretch:75%] sm:whitespace-nowrap sm:text-[min(14.6vw,13.2rem)]">
             {words.map((w, i) => (
               <motion.span
                 key={w}
@@ -54,7 +54,7 @@ const Hero = () => {
         <div className="mt-10 grid items-center gap-14 lg:mt-12 lg:grid-cols-[1.05fr_1fr] lg:gap-12">
         <div>
           <motion.p {...fadeUp(0.5)} className="font-display text-2xl font-semibold sm:text-3xl">
-            <span className="text-shine">Software Developer &amp; AI Trainer</span>
+            Software Developer &amp; AI Trainer
           </motion.p>
 
           <motion.p {...fadeUp(0.56)} className="mt-5 font-mono text-[15px] text-slate-300 sm:text-base">

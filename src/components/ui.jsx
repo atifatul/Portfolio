@@ -32,16 +32,11 @@ export function SpotCard({ children, className = "", ...rest }) {
 }
 
 // heading ke words neeche se ek ek karke upar aate hain
-export function SectionHeading({ index, kicker, title, sub }) {
+export function SectionHeading({ title, sub }) {
   return (
-    <div className="mb-12 max-w-3xl">
-      <Reveal y={12}>
-        <p className="font-mono text-sm text-accent">
-          <span className="text-muted">{index} /</span> {kicker}
-        </p>
-      </Reveal>
+    <div className="mb-10 max-w-3xl">
       <motion.h2
-        className="mt-3 font-display text-4xl font-bold tracking-tight text-fg sm:text-5xl sm:leading-[1.1]"
+        className="font-display text-[2.6rem] font-bold leading-[1.05] tracking-tight text-balance text-fg [font-stretch:88%] sm:text-6xl"
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, margin: "-60px" }}
@@ -61,7 +56,7 @@ export function SectionHeading({ index, kicker, title, sub }) {
       </motion.h2>
       {sub && (
         <Reveal delay={0.2}>
-          <p className="mt-4 text-lg leading-relaxed text-muted">{sub}</p>
+          <p className="mt-5 text-lg leading-relaxed text-muted">{sub}</p>
         </Reveal>
       )}
     </div>
@@ -103,7 +98,7 @@ export function Tag({ children }) {
 
 export function Section({ id, children, className = "" }) {
   return (
-    <section id={id} className={`relative mx-auto max-w-6xl px-5 py-24 sm:py-28 ${className}`}>
+    <section id={id} className={`relative mx-auto max-w-6xl px-5 py-20 sm:py-24 ${className}`}>
       {children}
     </section>
   );

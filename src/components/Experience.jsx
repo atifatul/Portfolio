@@ -13,6 +13,19 @@ function Dot({ current }) {
   );
 }
 
+function Points({ items }) {
+  return (
+    <ul className="space-y-2.5">
+      {items.map((pt) => (
+        <li key={pt} className="flex gap-3 text-[15px] leading-relaxed text-slate-300">
+          <span className="mt-[0.6rem] h-1.5 w-1.5 shrink-0 rounded-full bg-accent/70" aria-hidden />
+          {pt}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 const Experience = () => {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 75%", "end 55%"] });
@@ -20,7 +33,7 @@ const Experience = () => {
 
   return (
     <Section id="experience">
-      <SectionHeading index="03" kicker="experience" title="Where I've worked" />
+      <SectionHeading title="Where I've worked" />
 
       <div ref={ref} className="relative pl-8 sm:pl-12">
         <div className="absolute bottom-2 left-[5px] top-2 w-px bg-line sm:left-[13px]" aria-hidden />
@@ -51,14 +64,20 @@ const Experience = () => {
                 </p>
               )}
 
-              <ul className="mt-5 space-y-2.5">
-                {job.points.map((pt) => (
-                  <li key={pt} className="flex gap-3 text-[15px] leading-relaxed text-slate-300">
-                    <span className="mt-[0.6rem] h-1.5 w-1.5 shrink-0 rounded-full bg-accent/70" aria-hidden />
-                    {pt}
-                  </li>
-                ))}
-              </ul>
+              {job.groups ? (
+                <div className="mt-6 space-y-6">
+                  {job.groups.map((g) => (
+                    <div key={g.name} className="grid gap-x-8 gap-y-2 md:grid-cols-[7rem_1fr]">
+                      <h4 className="font-display text-lg font-semibold text-fg">{g.name}</h4>
+                      <Points items={g.points} />
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="mt-5">
+                  <Points items={job.points} />
+                </div>
+              )}
 
               <div className="mt-5 flex flex-wrap gap-1.5">
                 {job.tags.map((t) => (

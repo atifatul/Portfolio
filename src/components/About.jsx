@@ -108,7 +108,7 @@ function StatLink({ href, name, stat }) {
 
 const About = () => (
   <Section id="about">
-    <SectionHeading index="01" kicker="about" title="A bit about me" />
+    <SectionHeading title="A bit about me" />
 
     <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
       {/* photo apne asli shape (4:5) mein, taaki kahin se na kate; neeche location */}

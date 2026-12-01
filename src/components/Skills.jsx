@@ -26,7 +26,7 @@ const marquee = [
 
 const Skills = () => (
   <Section id="skills">
-    <SectionHeading index="05" kicker="skills" title="What I work with" />
+    <SectionHeading title="What I work with" />
 
     <Reveal className="marquee -mx-5 mb-12 overflow-hidden py-2">
       <div className="marquee-track flex w-max gap-4">

@@ -47,7 +47,7 @@ const GradeDemo = () => {
       </div>
 
       <p className="text-[15px] leading-relaxed text-slate-300">
-        <span className="font-mono text-xs uppercase tracking-wider text-accent">Task given to the model</span>
+        <span className="font-mono text-xs text-accent">Task given to the model</span>
         <br />
         {task}
       </p>
@@ -62,7 +62,7 @@ const GradeDemo = () => {
         <p className="border-t border-line px-4 py-3 text-sm italic leading-relaxed text-muted">&ldquo;{message}&rdquo;</p>
       </div>
 
-      <p className="mt-5 font-mono text-xs uppercase tracking-wider text-accent">Your turn: pass or fail?</p>
+      <p className="mt-5 font-mono text-xs text-accent">Your turn: pass or fail?</p>
       <ul className="mt-3 space-y-2.5">
         {rubric.map((r, i) => {
           const right = shown && picks[i] === r.pass;

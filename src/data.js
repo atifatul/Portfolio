@@ -210,14 +210,30 @@ export const experience = [
     dates: "Feb 2026 – Present",
     current: true,
     badge: "Promoted to reviewer on Outlier",
-    points: [
-      "Harden coding benchmark tasks built from real GitHub pull requests: check that the original fix passes, the unfixed code fails, and nothing in the prompt gives the fix away.",
-      "Design multi-turn tasks for AI agents working inside a user's email, calendar and files, some running past 20 turns and some hinging on a detail only visible in a photo, PDF or video.",
-      "Write weighted pass/fail rubrics, Python (pytest) checks and reference answers, and explain exactly what the model got wrong on every item it failed.",
-      "Built about 45 tasks that two top models both failed, most of them engineering document sets where the answer needs several files read together and one key detail sits only in a drawing or scan.",
-      "On Alignerr, compare transcripts of two AI coding agents doing the same task and rate how they behaved, citing the exact file, command or message behind each point.",
-      "On Chegg, write computer science and calculus questions that three different LLMs all get wrong, then write the full worked solution.",
-      "As a reviewer on Outlier (Jun – Jul 2026), graded other contributors' tasks for rubric quality, weights and missed safety failures.",
+    // platform ke hisaab se bante hue points
+    groups: [
+      {
+        name: "Outlier",
+        points: [
+          "Harden coding benchmark tasks built from real GitHub pull requests: check that the original fix passes, the unfixed code fails, and nothing in the prompt gives the fix away.",
+          "Design multi-turn tasks for AI agents working inside a user's email, calendar and files, some running past 20 turns and some hinging on a detail only visible in a photo, PDF or video.",
+          "Write weighted pass/fail rubrics, Python (pytest) checks and reference answers, and explain exactly what the model got wrong on every item it failed.",
+          "Built about 45 tasks that two top models both failed, most of them engineering document sets where the answer needs several files read together and one key detail sits only in a drawing or scan.",
+          "As a reviewer (Jun – Jul 2026), graded other contributors' tasks for rubric quality, weights and missed safety failures.",
+        ],
+      },
+      {
+        name: "Alignerr",
+        points: [
+          "Compare transcripts of two AI coding agents doing the same task and rate how they behaved, citing the exact file, command or message behind each point.",
+        ],
+      },
+      {
+        name: "Chegg",
+        points: [
+          "Write computer science and calculus questions that three different LLMs all get wrong, then write the full worked solution.",
+        ],
+      },
     ],
     tags: ["Python", "pytest", "Docker", "Git", "SQL", "RLHF"],
   },

@@ -68,22 +68,26 @@ function RunnerCover() {
 
 const covers = { gesture: GestureCover, runner: RunnerCover };
 // featured card ke screenshot ke aas-paas tairte chips
-const chipSpots = ["left-5 top-6", "right-5 top-1/3", "bottom-6 left-1/4"];
+const chipSpots = ["left-3 top-24", "right-5 top-1/3", "bottom-6 left-1/4"];
 
 const tints = ["from-emerald-500/20", "from-cyan-500/20", "from-violet-500/20", "from-amber-500/15", "from-sky-500/20"];
 
 // screenshot ek browser window ke andar
-function BrowserShot({ p }) {
+function BrowserShot({ p, fill }) {
   const host = p.live ? new URL(p.live).hostname : "";
   return (
-    <div className="relative w-full overflow-hidden rounded-xl border border-white/10 bg-bg shadow-2xl shadow-black/60 transition duration-500 group-hover:-translate-y-1 group-hover:scale-[1.03]">
+    <div
+      className={`relative w-full overflow-hidden rounded-xl border border-white/10 bg-bg shadow-2xl shadow-black/60 transition duration-500 group-hover:-translate-y-1 group-hover:scale-[1.03] ${
+        fill ? "lg:flex lg:h-full lg:flex-col" : ""
+      }`}
+    >
       <div className="flex items-center gap-1.5 border-b border-white/10 bg-surface-2 px-3 py-2">
         <span className="h-2 w-2 rounded-full bg-[#ff5f57]" />
         <span className="h-2 w-2 rounded-full bg-[#febc2e]" />
         <span className="h-2 w-2 rounded-full bg-[#28c840]" />
         <span className="ml-2 truncate rounded bg-white/5 px-2 py-0.5 font-mono text-[10px] text-muted">{host}</span>
       </div>
-      <img src={p.image} alt={`${p.title} screenshot`} loading="lazy" className="block w-full" />
+      <img src={p.image} alt={`${p.title} screenshot`} loading="lazy" className={`block w-full ${fill ? "lg:min-h-0 lg:flex-1 lg:object-cover" : ""}`} />
     </div>
   );
 }
@@ -93,11 +97,11 @@ function Media({ p, i, featured }) {
   return (
     <div
       className={`relative flex items-center justify-center overflow-hidden border-b border-line bg-linear-to-br ${tints[i % tints.length]} to-transparent ${
-        featured ? "aspect-[16/10] p-6 sm:p-10 lg:aspect-auto lg:h-full lg:border-b-0 lg:border-r lg:px-10 lg:py-14" : "aspect-[16/10] p-5"
+        featured ? "aspect-[16/10] p-6 sm:p-10 lg:aspect-auto lg:h-full lg:border-b-0 lg:border-r lg:p-8" : "aspect-[16/10] p-5"
       }`}
     >
       <div className="dot-grid absolute inset-0 opacity-40" aria-hidden />
-      {p.image ? <BrowserShot p={p} /> : Cover && <Cover />}
+      {p.image ? <BrowserShot p={p} fill={featured} /> : Cover && <Cover />}
       {featured && p.chips && (
         <div className="pointer-events-none absolute inset-0 hidden sm:block" aria-hidden>
           {p.chips.map((c, k) => (
@@ -187,7 +191,7 @@ function ProjectCard({ p, i, featured }) {
 
 const Projects = () => (
   <Section id="projects">
-    <SectionHeading index="04" kicker="projects" title="Things I've built" sub="Live demos where I have them, and the code on GitHub." />
+    <SectionHeading title="Things I've built" sub="Live demos where I have them, and the code on GitHub." />
     <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
       {projects.map((p, i) => (
         <Reveal key={p.title} delay={(i % 3) * 0.08} className={i === 0 ? "md:col-span-2" : ""}>

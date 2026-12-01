@@ -8,8 +8,6 @@ const marks = { ai: "✓ ✗", dev: "</>" };
 const WhatIDo = () => (
   <Section id="what-i-do">
     <SectionHeading
-      index="02"
-      kicker="what I do"
       title="Two kinds of work"
       sub="Most of my time now goes into AI training, and I still build web apps and games."
     />
